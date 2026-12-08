@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>锦奕｜商铺选址与餐饮对接</title>
-  <meta name="description" content="广州锦奕咨询服务有限公司提供商铺选址与企业用餐对接服务。在微信搜索小程序「岭南旺铺」了解铺位详情。">
+  <meta name="description" content="广州锦奕咨询服务有限公司提供商铺选址与企业用餐对接服务。微信扫码或搜索小程序「岭南旺铺」了解铺位详情。">
   <link rel="stylesheet" href="css/home.css">
   <script defer src="js/home.js"></script>
 </head>
@@ -26,26 +26,50 @@
       <section class="opening" aria-labelledby="opening-title">
         <img class="space-photo" src="images/dining-room.webp" width="1406" height="1080" alt="木格栅天花下，餐饮档口沿着开阔的用餐区排开" loading="eager" fetchpriority="high">
         <div class="opening-content">
-          <h1 id="opening-title">下一间店，<br>开在哪里？</h1>
-          <div id="mini-program">
-            <div class="search">
-              <button type="button" id="copy-program" aria-label="复制小程序名称：岭南旺铺">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" />
+          <div class="opening-copy">
+            <h1 id="opening-title">下一间店，<br>开在哪里？</h1>
+            <p class="opening-lead">商铺选址、场地招商与企业用餐对接。先在线上按区域看铺，再到现场核实客流与厨房条件。</p>
+            <div id="mini-program" class="hero-actions">
+              <div class="search">
+                <button type="button" id="copy-program" aria-label="复制小程序名称：岭南旺铺">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" />
+                  </svg>
+                  <span>微信搜<strong>「岭南旺铺」</strong></span>
+                  <span aria-hidden="true" class="copy-label">复制</span>
+                </button>
+                <span role="status" class="sr-only"></span>
+                <label class="manual-copy" hidden>选中后复制
+                  <input aria-label="小程序名称" readonly value="岭南旺铺">
+                </label>
+              </div>
+              <button type="button" class="hero-qr-trigger" data-open-qr aria-haspopup="dialog" aria-controls="qr-dialog">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3m-7 7h3" />
                 </svg>
-                <span>微信搜<strong>「岭南旺铺」</strong></span>
-                <span aria-hidden="true" class="copy-label">复制</span>
+                <span>扫码看铺</span>
               </button>
-              <span role="status" class="sr-only"></span>
-              <label class="manual-copy" hidden>选中后复制
-                <input aria-label="小程序名称" readonly value="岭南旺铺">
-              </label>
             </div>
           </div>
+
+          <button type="button" class="hero-qr" data-open-qr aria-label="点击放大「岭南旺铺」微信小程序码" aria-haspopup="dialog" aria-controls="qr-dialog">
+            <span class="hero-qr-mat">
+              <img src="images/miniprogram-qr.webp" width="430" height="430" alt="岭南旺铺微信小程序码" loading="eager">
+            </span>
+            <span class="hero-qr-meta">
+              <strong>岭南旺铺</strong>
+              <span>微信扫码看铺</span>
+            </span>
+          </button>
         </div>
       </section>
-      <img class="counter-photo" src="images/serving-counter.webp" width="960" height="720" alt="开放式出餐台前，厨师正为顾客备餐" loading="eager">
-      <img class="meal-photo" src="images/claypot-meal.webp" width="960" height="612" alt="一份配着米饭、时蔬和汤的砂锅菜" loading="eager">
+
+      <div class="gallery-frame">
+        <img class="counter-photo" src="images/serving-counter.webp" width="960" height="720" alt="开放式出餐台前，厨师正为顾客备餐" loading="eager">
+      </div>
+      <div class="gallery-frame">
+        <img class="meal-photo" src="images/claypot-meal.webp" width="960" height="612" alt="一份配着米饭、时蔬和汤的砂锅菜" loading="eager">
+      </div>
     </div>
 
     <section class="field-story" aria-labelledby="field-title">
@@ -55,15 +79,54 @@
       <div class="field-copy">
         <h2 id="field-title">从午市，看一个铺位。</h2>
         <p>到店里走一圈，看午餐时人从哪里来、在哪个窗口停下。找铺时，也把出餐动线、厨房条件和开放时段一起看清楚。</p>
-        <a href="/services.html#leasing">了解商铺选址 <span aria-hidden="true">↗</span></a>
+        <a class="inline-link" href="/services.html#leasing">了解商铺选址 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
+
+    <section id="miniprogram-showcase" class="mp-band" aria-labelledby="mp-title">
+      <div class="mp-copy">
+        <h2 id="mp-title">扫码进入<span class="nowrap">「岭南旺铺」</span>，<br>先在线上看铺。</h2>
+        <p>无需来回翻找聊天记录。打开微信扫一扫小程序码（手机端可直接长按识别），按区域和经营品类筛选铺位，选中意向后再约现场踏勘。</p>
+        <ul class="mp-points">
+          <li><strong>按区域筛选</strong><span>覆盖校园、园区与写字楼档口</span></li>
+          <li><strong>场地条件清晰</strong><span>提前了解经营品类与基础配套</span></li>
+          <li><strong>直约现场看铺</strong><span>带着意向铺位直接与顾问对接</span></li>
+        </ul>
+        <div class="mp-actions">
+          <button type="button" id="copy-program-band" class="mp-copy-btn">复制「岭南旺铺」</button>
+          <a class="inline-link" href="/contact.html#find-shop">联系顾问约看 <span aria-hidden="true">↗</span></a>
+          <span class="mp-copy-state" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <figure class="mp-qr-figure">
+        <img src="images/miniprogram-qr.webp" width="430" height="430" alt="岭南旺铺微信小程序码，使用微信扫一扫或长按识别进入" loading="lazy">
+        <figcaption>
+          <strong>岭南旺铺 · 微信小程序</strong>
+          <span>微信扫一扫，或手机端长按识别</span>
+        </figcaption>
+      </figure>
+    </section>
+
     <div class="explore">
       <a href="/services.html#catering"><strong>为企业安排用餐</strong><span>驻场食堂与集中配餐 <i aria-hidden="true">↗</i></span></a>
       <a href="/about.html"><strong>认识锦奕</strong><span>商务对接与现场团队 <i aria-hidden="true">↗</i></span></a>
       <a href="/contact.html"><strong>聊聊你的需求</strong><span>看铺、试餐与商务联系 <i aria-hidden="true">↗</i></span></a>
     </div>
   </main>
+
+  <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-dialog-title">
+    <div class="qr-dialog-inner">
+      <button type="button" class="qr-dialog-close" data-close-qr aria-label="关闭小程序码弹窗">×</button>
+      <h2 id="qr-dialog-title" class="qr-dialog-title">岭南旺铺</h2>
+      <p class="qr-dialog-sub">打开微信「扫一扫」查看在招铺位与场地详情</p>
+      <div class="qr-dialog-mat">
+        <img src="images/miniprogram-qr.webp" width="430" height="430" alt="岭南旺铺微信小程序码（放大版）" loading="lazy">
+      </div>
+      <p class="qr-dialog-tip">手机浏览可长按上方小程序码直接识别</p>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="footer-groups">
       <div class="footer-group">

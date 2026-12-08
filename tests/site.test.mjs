@@ -13,11 +13,18 @@ for (const page of pages) {
     assert.match(footer, /href="https:\/\/beian\.miit\.gov\.cn\/"[^>]*>粤ICP备2026186178号<\/a>/);
     assert.match(footer, /href="https:\/\/beian\.mps\.gov\.cn\/#\/query\/webSearch\?code=44011802001719"[^>]*>\s*<img [^>]*src="images\/police-filing\.webp"[^>]*>\s*<span>粤公网安备44011802001719号<\/span>/);
     assert.doesNotMatch(footer, /tel:|173\s*2225\s*1752/);
-    if (page === 'contact') assert.match(html, /href="tel:17322251752"/);
+    if (page === 'contact') {
+      assert.match(html, /href="tel:17322251752"/);
+      assert.match(html, /src="images\/miniprogram-qr\.webp"/);
+    }
+    if (page === 'services') {
+      assert.match(html, /src="images\/miniprogram-qr\.webp"/);
+    }
     if (page === 'index') {
       assert.match(html, /class="gallery"/);
       assert.match(html, /aria-label="复制小程序名称：岭南旺铺"/);
-      assert.equal([...html.matchAll(/<img\b/g)].length, 6);
+      assert.match(html, /src="images\/miniprogram-qr\.webp"/);
+      assert.equal([...html.matchAll(/<img\b/g)].length, 9);
     }
 
     for (const [, ref] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
